@@ -68,11 +68,21 @@ questions = [
 print("Welcome to Quizly")
 print("The Quiz will have  10 Questions in Total!")
 
-
+score = 0
 for q in questions:
     print(q["question"])
     for index , option in enumerate(q["options"]):
        print(f"{index +1}.",option)
+    user_input=int(input("Enter the correct Answer-:"))
+    if user_input==q["answer"]:
+      score+=1
+      print(f"Score:{score}")
+    else:
+        print("Wrong! Current Score:", score)
+
+
+
+
 
 
 
