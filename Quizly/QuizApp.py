@@ -1,3 +1,5 @@
+from operator import index
+
 questions = [
   {
     "id": 1,
@@ -67,6 +69,14 @@ print("Welcome to Quizly")
 print("The Quiz will have  10 Questions in Total!")
 
 
-print(questions[3]["question"])
+for q in questions:
+    print(q["question"])
+    for index , option in enumerate(q["options"]):
+       print(f"{index +1}.",option)
+
+
+
+
+
 
 
