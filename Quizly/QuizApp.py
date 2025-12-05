@@ -1,4 +1,4 @@
-from operator import index
+import random
 
 questions = [
   {
@@ -68,17 +68,41 @@ questions = [
 print("Welcome to Quizly")
 print("The Quiz will have  10 Questions in Total!")
 
-score = 0
-for q in questions:
-    print(q["question"])
-    for index , option in enumerate(q["options"]):
-       print(f"{index +1}.",option)
-    user_input=int(input("Enter the correct Answer-:"))
-    if user_input==q["answer"]:
-      score+=1
-      print(f"Score:{score}")
+#random_questions=random.choice(questions)
+
+def game_core():
+    score = 0
+    for q in questions:
+        print(q["question"])
+        for index , option in enumerate(q["options"]):
+           print(f"{index +1}.",option)
+        user_input=int(input("Enter the correct Answer-:"))
+        if user_input==q["answer"]:
+          score+=1
+
+        else:
+            print("Wrong! Current Score:", score)
+    print("You current Score is:",score)
+game_core()
+
+play_again=True
+while play_again:
+    playAgain=input("Do you want to Play again? Type 'Y' for YES and 'N' for No ")
+    if playAgain=='Y':
+        print("Welcome to Quizly")
+        print("The Quiz will have  10 Questions in Total!")
+        game_core()
     else:
-        print("Wrong! Current Score:", score)
+        play_again=False
+        print("Thank You! See you in next project")
+
+
+
+
+
+
+
+
 
 
 
